@@ -18,7 +18,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-
 @hydra.main(config_path="conf", config_name="config", version_base=None)
 def main(cfg: DictConfig) -> None:
     # 환경 변수 로드 및 체크
@@ -98,7 +97,6 @@ def main(cfg: DictConfig) -> None:
     except Exception as e:
         logger.error("파이프라인 실행 중 오류가 발생했습니다.", exc_info=True)
         sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

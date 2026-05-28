@@ -13,8 +13,8 @@ pipeline:
 
 # 2. 모델 및 프로바이더 설정
 providers:
-  embedding: "local"  # "local" | "openai"
-  llm: "local"        # "local" | "openai"
+  embedding: "local"  # "local" | "openai"  # openai 사용 시에만 openai로 변경
+  llm: "local"        # "local" | "openai"  # openai 사용 시에만 openai로 변경
   
   models:
     embedding:
@@ -27,8 +27,8 @@ providers:
 # 3. 벡터 데이터베이스 설정
 vector_db:
   collection_names:
-    local: "rfp_rag_local"
-    openai: "rfp_rag_openai"
+    local: "rfp_rag_local"    # 전체 적재 기준
+    openai: "rfp_rag_openai"  # 전체 적재 기준
 
 # 4. 문서 파싱 및 청킹 설정
 parsing:
@@ -37,11 +37,11 @@ parsing:
   chunk_size: 500
   chunk_overlap: 50
   
-  semantic_threshold: 80
+  semantic_threshold: 80    # 70
   sem_rec_chunksize: 1200
   sem_rec_overlap: 100
   
-  sentences_per_chunk: 3
+  sentences_per_chunk: 3    # 4
   sentence_overlap: 1
   match_threshold: 0.55
 
@@ -49,8 +49,8 @@ parsing:
 query: "제안서 본문 내용의 최대 페이지 수 제한과 제안서 요약서의 최대 페이지 수 제한은 각각 얼마인가?"
 
 retrieval:
-  top_k: 3
-  score_threshold: 0.7
+  top_k: 3 # 4-5
+  score_threshold: 0.7 # 0.5
   search_mode: "keyword"    # "vector" | "keyword" | "hybrid" | "mmr" | "hyde"
 
   multi_query:

@@ -75,7 +75,7 @@ def ingest(
         """
         데이터를 BATCH_SIZE 만큼 묶어서 _embed_and_build_points로 전달하는 제너레이터
         """
-        BATCH_SIZE = 64
+        BATCH_SIZE = 16     # 64 -> 16
         items_batch = []
         
         for item in rag_data:
@@ -93,7 +93,7 @@ def ingest(
             collection_name=collection_name,
             points=generate_points(),
             batch_size=100,  # 한 번에 전송할 배치 크기
-            parallel=2       # 병렬 처리 워커 수
+            parallel=1       # 병렬 처리 워커 수 2 -> 1
         )
         logger.info(f"벡터 DB 적재(Ingestion) 완료 (컬렉션: {collection_name}, 모델: {embed_provider})")
         
